@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Browse Insight",
+  "version": "1.0.0",
+  "description": "브라우징 패턴을 분석하여 생산성 대시보드를 제공하고, 비생산적 활동 시 알림을 보내는 크롬 확장 프로그램",
+  "permissions": [
+    "history",
+    "storage",
+    "alarms",
+    "notifications",
+    "tabs",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  }
+}

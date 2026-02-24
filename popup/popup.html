@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Insight</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="header">
+      <h1 class="logo">Browse Insight</h1>
+      <p class="date" id="todayDate"></p>
+    </header>
+
+    <section class="score-section">
+      <div class="score-ring">
+        <svg viewBox="0 0 120 120">
+          <circle class="score-bg" cx="60" cy="60" r="52" />
+          <circle class="score-progress" id="scoreCircle" cx="60" cy="60" r="52" />
+        </svg>
+        <div class="score-text">
+          <span class="score-value" id="scoreValue">0</span>
+          <span class="score-label">생산성 점수</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-section">
+      <div class="summary-card productive">
+        <span class="summary-icon">✅</span>
+        <div class="summary-info">
+          <span class="summary-count" id="productiveCount">0</span>
+          <span class="summary-label">생산적</span>
+        </div>
+      </div>
+      <div class="summary-card unproductive">
+        <span class="summary-icon">⛔</span>
+        <div class="summary-info">
+          <span class="summary-count" id="unproductiveCount">0</span>
+          <span class="summary-label">비생산적</span>
+        </div>
+      </div>
+      <div class="summary-card neutral">
+        <span class="summary-icon">➖</span>
+        <div class="summary-info">
+          <span class="summary-count" id="neutralCount">0</span>
+          <span class="summary-label">중립</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="chart-section">
+      <h2 class="section-title">카테고리 비율</h2>
+      <div class="chart-wrapper">
+        <canvas id="donutChart" width="200" height="200"></canvas>
+      </div>
+    </section>
+
+    <section class="top-sites-section">
+      <h2 class="section-title">Top 5 사이트</h2>
+      <ul class="top-sites-list" id="topSitesList">
+        <li class="empty-state">데이터를 수집 중입니다...</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <button class="footer-btn" id="openDashboard">📊 리포트 보기</button>
+      <button class="footer-btn" id="openOptions">⚙️ 설정</button>
+    </footer>
+  </div>
+
+  <script src="../libs/chart.min.js"></script>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
